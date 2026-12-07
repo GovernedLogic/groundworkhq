@@ -1,0 +1,69 @@
+.private-review-link {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--white);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-underline-offset: .3em;
+}
+.private-review-link:focus-visible,
+.engagement-review a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+body.engagement-review {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: auto;
+  place-items: center;
+  background: var(--ink);
+}
+.engagement-review__main {
+  box-sizing: border-box;
+  width: min(100%, 44rem);
+  padding: clamp(24px, 8vw, 64px);
+}
+.engagement-review__brand {
+  color: var(--green);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.engagement-review h1 {
+  margin: 1.75rem 0 .9rem;
+  font-size: clamp(2.1rem, 7vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+.engagement-review p {
+  max-width: 33rem;
+  margin: 0 0 1.8rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.engagement-review__open {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #020706;
+  padding: 0 18px;
+  color: var(--white);
+  font-weight: 650;
+  text-decoration: none;
+}
+.engagement-review__open:hover {
+  border-color: var(--green);
+  background: #07130f;
+}
