@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="style.css?v=entrance-20261120">
   <link rel="stylesheet" href="/engagement/review.css">
   <script src="app.js?v=entrance-20261120" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=layout-20261212">
+  <script src="showcase.js?v=layout-20261212" defer></script>
 </head>
 <body data-state="intro">
   <main class="experience">
@@ -64,6 +66,219 @@
         <div class="player__status sr-only" id="player-status" aria-live="polite"></div>
       </div>
     </section>
+    <!-- POST-GATE SHOWCASE (layout draft 1212). Shown by showcase.js only after app.js accepts the code. Dashboard category names are Paul's words, verbatim. Other new copy is [PLACEHOLDER, PAUL APPROVAL REQUIRED]. -->
+    <div class="showcase" id="showcase" tabindex="-1" hidden>
+      <p class="draft-strip">Layout draft. Menu and field labels are proposed. Body copy is [PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
+      <header class="site-header" id="gw-header">
+        <div class="site-header__inner">
+          <a class="brand" href="#gw-home" aria-label="Groundwork home"><span class="wordmark" aria-hidden="true">GROUNDWORK<span class="wordmark__star">*</span></span></a>
+          <nav class="site-nav" aria-label="Main">
+            <a href="#gw-home">Home</a>
+            <a href="#gw-films">Films</a>
+            <a href="#gw-dashboard">Dashboard</a>
+          </nav>
+          <button class="btn btn--solid site-header__cta" type="button" data-open-presentation><span class="play-mark play-mark--sm play-mark--ink" aria-hidden="true"></span>DreamHome presentation</button>
+          <button class="menu-toggle" id="gw-menu-toggle" type="button" aria-expanded="false" aria-controls="gw-drawer"><span class="menu-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+        </div>
+        <div class="drawer" id="gw-drawer" hidden>
+          <nav class="drawer__nav" aria-label="Main mobile">
+            <a href="#gw-home">Home</a>
+            <a href="#gw-films">Films</a>
+            <a href="#gw-dashboard">Dashboard</a>
+          </nav>
+          <button class="btn btn--solid drawer__cta" type="button" data-open-presentation><span class="play-mark play-mark--sm play-mark--ink" aria-hidden="true"></span>DreamHome presentation</button>
+        </div>
+      </header>
+
+      <!-- MP4 SLOTS: see assets/video/SLOTS.md. Two hero films for now. Replace a film by saving over the same file name. -->
+      <section class="hero" id="gw-home" aria-label="Home">
+        <div class="hero__media" data-slot="slot-01-hero" data-slot-src="assets/video/slot-01-hero.mp4">
+          <video class="hero__reel" muted loop playsinline preload="none" poster="assets/video/slot-01-hero-poster.svg" aria-hidden="true" tabindex="-1">
+          </video>
+          <span class="slot-chip slot-chip--hero" aria-hidden="true">slot-01-hero</span>
+        </div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__inner wrap">
+          <div class="hero__copy">
+            <p class="eyebrow eyebrow--pill">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
+            <h2 class="hero__title">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</h2>
+            <p class="hero__sub">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
+            <div class="hero__actions">
+              <a class="btn btn--solid btn--lg" href="#gw-dashboard">Dashboard <span aria-hidden="true">&#8595;</span></a>
+              <a class="btn btn--text" href="#gw-films">Films <span aria-hidden="true">&#8594;</span></a>
+            </div>
+          </div>
+          <article class="film-card" id="gw-films" data-slot="slot-02-hero" data-slot-src="assets/video/slot-02-hero.mp4">
+            <div class="film-card__frame">
+              <video class="film-card__video" playsinline preload="none" poster="assets/video/slot-02-hero-poster.svg" aria-label="Hero film">
+              </video>
+              <button class="film-card__play" type="button" aria-label="Play hero film"><span class="play-mark" aria-hidden="true"></span></button>
+              <span class="slot-chip" aria-hidden="true">slot-02-hero</span>
+            </div>
+            <p class="film-card__caption">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
+          </article>
+        </div>
+        <button class="hero__motion" id="gw-hero-motion" type="button" aria-pressed="false" hidden><span class="hero__motion-icon" aria-hidden="true"></span><span class="hero__motion-label">Pause background reel</span></button>
+      </section>
+
+      <section class="dashboard" id="gw-dashboard" aria-labelledby="gw-dash-title">
+        <div class="wrap">
+          <div class="dash-head">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2 class="dash-head__title" id="gw-dash-title">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</h2>
+            </div>
+            <p class="dash-head__count"><strong>14</strong> categories</p>
+          </div>
+          <div class="dash">
+            <div class="dash-tabs" role="tablist" aria-label="Dashboard categories" aria-orientation="vertical">
+              <button class="dash-tab" id="gw-tab-01" type="button" role="tab" aria-selected="true" aria-controls="gw-panel-01"><span class="dash-tab__num" aria-hidden="true">01</span><span class="dash-tab__label">website changes</span></button>
+              <button class="dash-tab" id="gw-tab-02" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-02" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">02</span><span class="dash-tab__label">portability</span></button>
+              <button class="dash-tab" id="gw-tab-03" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-03" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">03</span><span class="dash-tab__label">repeatability</span></button>
+              <button class="dash-tab" id="gw-tab-04" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-04" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">04</span><span class="dash-tab__label">consistency</span></button>
+              <button class="dash-tab" id="gw-tab-05" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-05" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">05</span><span class="dash-tab__label">security</span></button>
+              <button class="dash-tab" id="gw-tab-06" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-06" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">06</span><span class="dash-tab__label">not messing with numbers</span></button>
+              <button class="dash-tab" id="gw-tab-07" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-07" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">07</span><span class="dash-tab__label">Google Ads and LSA work</span></button>
+              <button class="dash-tab" id="gw-tab-08" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-08" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">08</span><span class="dash-tab__label">CallRail</span></button>
+              <button class="dash-tab" id="gw-tab-09" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-09" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">09</span><span class="dash-tab__label">repeatable process</span></button>
+              <button class="dash-tab" id="gw-tab-10" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-10" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">10</span><span class="dash-tab__label">tracking requirements at the same time so the work pays twice</span></button>
+              <button class="dash-tab" id="gw-tab-11" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-11" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">11</span><span class="dash-tab__label">random smart things with their website</span></button>
+              <button class="dash-tab" id="gw-tab-12" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-12" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">12</span><span class="dash-tab__label">Google Business Profile work</span></button>
+              <button class="dash-tab" id="gw-tab-13" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-13" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">13</span><span class="dash-tab__label">AI work</span></button>
+              <button class="dash-tab" id="gw-tab-14" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-14" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">14</span><span class="dash-tab__label">AI machine readability work</span></button>
+            </div>
+            <div class="dash-panels">
+            <section class="dash-panel" id="gw-panel-01" role="tabpanel" aria-labelledby="gw-tab-01" tabindex="0">
+              <p class="dash-panel__kicker"><span>01</span> of 14</p>
+              <h3 class="dash-panel__title">website changes</h3>
+              <p class="dash-panel__scope">SEO, page changes, font color changes, spacing changes, content rewrites, usability, visibility, removing paths meaning closure paths so visitors can only make a call, get an estimate, or take one action, they cannot forever dive through links</p>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-02" role="tabpanel" aria-labelledby="gw-tab-02" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>02</span> of 14</p>
+              <h3 class="dash-panel__title">portability</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-03" role="tabpanel" aria-labelledby="gw-tab-03" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>03</span> of 14</p>
+              <h3 class="dash-panel__title">repeatability</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-04" role="tabpanel" aria-labelledby="gw-tab-04" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>04</span> of 14</p>
+              <h3 class="dash-panel__title">consistency</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-05" role="tabpanel" aria-labelledby="gw-tab-05" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>05</span> of 14</p>
+              <h3 class="dash-panel__title">security</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-06" role="tabpanel" aria-labelledby="gw-tab-06" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>06</span> of 14</p>
+              <h3 class="dash-panel__title">not messing with numbers</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-07" role="tabpanel" aria-labelledby="gw-tab-07" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>07</span> of 14</p>
+              <h3 class="dash-panel__title">Google Ads and LSA work</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-08" role="tabpanel" aria-labelledby="gw-tab-08" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>08</span> of 14</p>
+              <h3 class="dash-panel__title">CallRail</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-09" role="tabpanel" aria-labelledby="gw-tab-09" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>09</span> of 14</p>
+              <h3 class="dash-panel__title">repeatable process</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-10" role="tabpanel" aria-labelledby="gw-tab-10" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>10</span> of 14</p>
+              <h3 class="dash-panel__title">tracking requirements at the same time so the work pays twice</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-11" role="tabpanel" aria-labelledby="gw-tab-11" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>11</span> of 14</p>
+              <h3 class="dash-panel__title">random smart things with their website</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-12" role="tabpanel" aria-labelledby="gw-tab-12" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>12</span> of 14</p>
+              <h3 class="dash-panel__title">Google Business Profile work</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-13" role="tabpanel" aria-labelledby="gw-tab-13" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>13</span> of 14</p>
+              <h3 class="dash-panel__title">AI work</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            <section class="dash-panel" id="gw-panel-14" role="tabpanel" aria-labelledby="gw-tab-14" tabindex="0" hidden>
+              <p class="dash-panel__kicker"><span>14</span> of 14</p>
+              <h3 class="dash-panel__title">AI machine readability work</h3>
+              <dl class="dash-panel__rows">
+                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
+              </dl>
+            </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+          <span class="wordmark wordmark--footer site-footer__mark" role="img" aria-label="Groundwork">GROUNDWORK<span class="wordmark__star" aria-hidden="true">*</span></span>
+          <nav class="site-footer__nav" aria-label="Footer">
+            <a href="#gw-home">Home</a>
+            <a href="#gw-films">Films</a>
+            <a href="#gw-dashboard">Dashboard</a>
+          </nav>
+          <p class="site-footer__powered">Powered by Governed Logic <span class="ph--inline">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</span></p>
+        </div>
+      </footer>
+    </div>
+    <button class="film-return" id="gw-film-return" type="button" hidden><span class="film-return__x" aria-hidden="true"></span><span class="sr-only">Close presentation</span></button>
   </main>
 </body>
 </html>
