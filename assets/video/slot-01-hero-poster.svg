@@ -39,10 +39,13 @@
   <rect width="1920" height="1080" fill="url(#sweep)"/>
   <rect x="0" y="691" width="1920" height="1" fill="url(#horizon)"/>
   
-  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" text-anchor="end">
-    <text x="1780" y="930" font-size="15" font-weight="600" letter-spacing="4.8" fill="#dce6e4" fill-opacity="0.55">GROUNDWORK PLACEHOLDER POSTER</text>
-    <text x="1780" y="975" font-size="34" font-weight="700" letter-spacing="-1" fill="#f0f5f3" fill-opacity="0.36">Slot 01</text>
-    <text x="1780" y="1005" font-size="22" font-weight="500" fill="#dce6e4" fill-opacity="0.62">Hero showcase reel</text>
+  <g fill="none" stroke="#dce6e4" stroke-opacity="0.3" stroke-width="2">
+    <path d="M54 88V54H88"/><path d="M1832 54H1866V88"/><path d="M54 992V1026H88"/><path d="M1832 1026H1866V992"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">
+    <text x="1620" y="806" font-size="16" font-weight="600" letter-spacing="4.8" fill="#dce6e4" fill-opacity="0.9">GROUNDWORK PLACEHOLDER POSTER</text>
+    <text x="1620" y="886" font-size="84" font-weight="700" letter-spacing="-1" fill="#f0f5f3" fill-opacity="1">Slot 01</text>
+    <text x="1620" y="926" font-size="24" font-weight="500" fill="#dce6e4" fill-opacity="0.95">Hero showcase reel</text>
   </g>
   <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#dce6e4" fill-opacity="0.4">
     <text x="84" y="1036">ASSETS/VIDEO/SLOT-01-HERO.MP4</text>
