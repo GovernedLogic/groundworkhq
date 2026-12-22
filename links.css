@@ -1,0 +1,1 @@
+.private-links{position:absolute;top:1.25rem;right:1.25rem;display:flex;gap:1.25rem;z-index:10;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 2.5rem)}.private-links .private-review-link{position:static}@media(max-width:480px){.private-links{gap:.6rem}}

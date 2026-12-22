@@ -1,274 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-  <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#020608">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'">
-  <title>Groundwork | DreamHome Presentation</title>
-  <meta name="description" content="A private Groundwork presentation for DreamHome.">
-  <link rel="canonical" href="https://groundworkhq.net/">
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/logo.mp4" as="video" type="video/mp4">
-  <link rel="stylesheet" href="style.css?v=entrance-20261120">
-  <link rel="stylesheet" href="/engagement/review.css">
-  <script src="app.js?v=entrance-20261120" defer></script>
-  <link rel="stylesheet" href="showcase.css?v=layout-20261212">
-  <script src="showcase.js?v=layout-20261212" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03070a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'">
+<title>DreamHome — The work behind the call | Groundwork</title>
+<meta name="description" content="A film by Paul Andre Couchoud about the work behind DreamHome’s website, mobile experience and software. Watch the film and try the mobile demo.">
+<link rel="canonical" href="https://groundworkhq.net/">
+<meta property="og:image" content="https://groundworkhq.net/film/poster.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="story.css">
+<script src="story.js" defer></script>
 </head>
-<body data-state="intro">
-  <main class="experience">
-    <section class="entrance" id="entrance" aria-label="Groundwork presentation access">
-      <div class="entrance__frame">
-        <video class="logo-film" id="logo-film" src="assets/logo.mp4" playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Animated Groundwork logo"></video>
-      </div>
-      <button class="sound-control" id="logo-sound" type="button" hidden>Play logo with sound</button>
-      <button class="entry-choice" id="entry-choice" type="button" hidden>View presentation</button>
-      <div class="private-links" style="position: absolute; top: 1.25rem; right: 1.25rem; display: flex; gap: 1.25rem; z-index: 10;">
-        <a class="private-review-link" href="/engagement/" style="position: static;">Engagement review</a>
-        <a class="private-review-link" href="http://127.0.0.1:3783/work" style="position: static;">Local work</a>
-      </div>
-      <div class="access" id="access" hidden>
-        <h1 class="access__title">DreamHome presentation</h1>
-        <p class="access__copy" id="access-copy">Enter the presentation access code.</p>
-        <form class="access__form" id="access-form" action="#" method="post" novalidate>
-          <label class="access__label" for="access-code">Access code</label>
-          <div class="access__row">
-            <input class="access__input" id="access-code" name="code" type="password" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="access-copy access-error" required>
-            <button class="access__submit" type="submit">Enter presentation</button>
-          </div>
-          <p class="access__error" id="access-error" role="alert" hidden>That code did not work.</p>
-        </form>
-      </div>
-    </section>
-    <section class="presentation" id="presentation" aria-label="DreamHome presentation" hidden>
-      <div class="player" id="player">
-        <video class="player__video" id="film" playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="Groundwork DreamHome presentation"></video>
-        <div class="player__shade" aria-hidden="true"></div>
-        <button class="player__action" id="primary-action" type="button" aria-label="Begin presentation">
-          <span class="player__action-mark" aria-hidden="true"></span>
-          <span id="primary-label">Begin presentation</span>
-        </button>
-        <div class="controls" id="controls" aria-label="Presentation controls">
-          <button class="control control--play" id="play-toggle" type="button" aria-label="Play presentation">
-            <span class="control__glyph" aria-hidden="true" id="play-symbol" data-icon="play"></span>
-          </button>
-          <label class="sr-only" for="progress">Presentation progress</label>
-          <input class="progress" id="progress" type="range" min="0" max="1000" value="0" step="1">
-          <output class="time" id="time" for="progress">0:00 / 4:59</output>
-          <button class="control" id="mute-toggle" type="button" aria-label="Mute presentation"><span aria-hidden="true" id="volume-symbol">VOL</span></button>
-          <label class="sr-only" for="volume">Volume</label>
-          <input class="volume" id="volume" type="range" min="0" max="1" value="1" step="0.05">
-          <button class="control" id="fullscreen-toggle" type="button" aria-label="Enter fullscreen"><span aria-hidden="true">FULL</span></button>
-        </div>
-        <div class="player__status sr-only" id="player-status" aria-live="polite"></div>
-      </div>
-    </section>
-    <!-- POST-GATE SHOWCASE (layout draft 1212). Shown by showcase.js only after app.js accepts the code. Dashboard category names are Paul's words, verbatim. Other new copy is [PLACEHOLDER, PAUL APPROVAL REQUIRED]. -->
-    <div class="showcase" id="showcase" tabindex="-1" hidden>
-      <p class="draft-strip">Layout draft. Menu and field labels are proposed. Body copy is [PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
-      <header class="site-header" id="gw-header">
-        <div class="site-header__inner">
-          <a class="brand" href="#gw-home" aria-label="Groundwork home"><span class="wordmark" aria-hidden="true">GROUNDWORK<span class="wordmark__star">*</span></span></a>
-          <nav class="site-nav" aria-label="Main">
-            <a href="#gw-home">Home</a>
-            <a href="#gw-films">Films</a>
-            <a href="#gw-dashboard">Dashboard</a>
-          </nav>
-          <button class="btn btn--solid site-header__cta" type="button" data-open-presentation><span class="play-mark play-mark--sm play-mark--ink" aria-hidden="true"></span>DreamHome presentation</button>
-          <button class="menu-toggle" id="gw-menu-toggle" type="button" aria-expanded="false" aria-controls="gw-drawer"><span class="menu-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
-        </div>
-        <div class="drawer" id="gw-drawer" hidden>
-          <nav class="drawer__nav" aria-label="Main mobile">
-            <a href="#gw-home">Home</a>
-            <a href="#gw-films">Films</a>
-            <a href="#gw-dashboard">Dashboard</a>
-          </nav>
-          <button class="btn btn--solid drawer__cta" type="button" data-open-presentation><span class="play-mark play-mark--sm play-mark--ink" aria-hidden="true"></span>DreamHome presentation</button>
-        </div>
-      </header>
+<body>
+<a class="skip" href="#main">Skip to film</a>
+<header>
+<a href="#main" class="brand"><span aria-hidden="true">✳</span> Groundwork</a>
+<nav aria-label="Main"><a href="#work">What changed</a><a href="#demo">DreamHome Systems</a><a href="presentation.html" class="original">Original presentation ↗</a></nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+<div class="cosmos" aria-hidden="true"><img src="film/poster.jpg" alt="" fetchpriority="high"></div>
+<div class="intro">
+<p class="tag">DreamHome &nbsp; / &nbsp; A Groundwork film</p>
+<h1 id="title">The work<br><em>behind the call.</em></h1>
+<p class="lead">What happens between a homeowner searching for help and someone at DreamHome picking up the phone?</p>
+<div class="actions"><button class="play" data-play="0"><span aria-hidden="true">▶</span> Watch film <small>08:06</small></button><a href="#demo">Try the demo <span aria-hidden="true">↓</span></a></div>
+</div>
+<div id="chapters" class="chapters"><div class="brow">Chapters</div><div class="rail">
+<button data-play="0"><img src="film/poster.jpg" alt=""><span><small>00:00</small>Springfield</span></button>
+<button data-play="40"><img src="film/assignment.jpg" alt=""><span><small>00:40</small>The assignment</span></button>
+<button data-play="75.34"><img src="film/mobile.jpg" alt=""><span><small>01:15</small>Web &amp; mobile</span></button>
+<button data-play="206"><img src="film/search.jpg" alt=""><span><small>03:26</small>Local search</span></button>
+<button data-play="340.96"><img src="film/calls.jpg" alt=""><span><small>05:41</small>Which calls count?</span></button>
+<button data-play="396.88"><img src="film/systems.jpg" alt=""><span><small>06:37</small>The software</span></button>
+</div></div>
+</section>
+<section class="section work" id="work">
+<div class="copy"><p class="tag">Website &amp; mobile</p><h2>What changed<br><em>for homeowners?</em></h2>
+<p>Start with a phone in Springfield. Can you find the right service, reach the office and finish a request?</p>
+<button class="textlink" data-play="75.34">▶ &nbsp; Watch the comparison</button>
+<figure><img src="film/mobile.jpg" loading="lazy" alt="The DreamHome website on a laptop and a phone, side by side"><figcaption>Desktop and mobile screens from the DreamHome project.</figcaption></figure></div>
+<div class="record">
+<details open><summary>The first screen</summary><p>The old headline filled most of a phone screen. I brought the DreamHome name and Springfield location forward, increased the contrast, and put a call button next to the logo. I checked the layout on narrow phones and a desktop.</p></details>
+<details><summary>Navigation and service choices</summary><p>I separated repair, renewal and replacement, moved gutters into the main menu and added James Hardie and vinyl siding. The footer now leads to the service area directory. I checked the menu with a keyboard and made sure fixed controls left room for the form.</p></details>
+<details><summary>A form people could finish</summary><p>Choosing a service now enables Next and opens the contact step. On Roof Repair, I caught a difference between the copy WordPress scored and the public Elementor page. Keeping the live version protected the working HubSpot form.</p></details>
+<details><summary>Links that opened the wrong page</summary><p>A warranty link opened successfully but led replacement customers to a roof treatment warranty. I corrected the destinations. I also fixed an old Springfield address that sent visitors to Fort Belvoir and checked where the links landed.</p></details>
+<details><summary>Guides and local information</summary><p>I put direct answers about repairs, permits, financing and warranties above the Learning Center’s article library. I fixed text that was cut off on a phone and checked that the repair guide worked with scripts disabled. I separated reviews by source and restored the Springfield team photo.</p></details>
+<details><summary>Google, search and AI</summary><p>I linked the Springfield Business Profile to its local page. When the Hanover office paused, the footer changed while Maryland service continued. I checked page titles, descriptions, image information and redirects, removed duplicate business descriptions and connected services to the right pages. I traced an outdated AI review count to the About page.</p></details>
+<details><summary>Campaigns and measurement</summary><p>I built service-specific campaigns, worked on Local Services Ads in Virginia and Maryland, retired the Black Friday offer and checked its redirect. The winter roofing page can be reused. I connected successful form submissions to the advertising system and added protection against duplicate events.</p></details>
+<details><summary>What still needs reconciliation</summary><p>Review real inbound calls in Maryland and Virginia together in CallRail. Exclude tests, spam, Angi and other aggregators. Agree on how to count return calls about the same request. The total remains open.</p><button class="textlink" data-play="340.96">▶ &nbsp; Watch this chapter</button></details>
+<details><summary>How the work can be repeated</summary><p>I mapped the shared templates, links and forms, documented the changes and recorded how to verify or reverse them. I carried the same questions into the software requirements. Who owns a request? What happens next? What should the record preserve?</p></details>
+</div>
+</section>
+<section class="section demo" id="demo">
+<div class="copy"><p class="tag">DreamHome Systems</p><h2>One missed call.<br><em>Who calls back?</em></h2>
+<p>Follow a sample roofing inquiry from the first call to a signed job. Try each step on the phone. The example uses fictional data and saves nothing.</p>
+<a class="local" href="http://127.0.0.1:3783/work" target="_blank" rel="noopener noreferrer">Open the local workspace ↗</a>
+<small class="hint">For presentations on the computer running DreamHome Systems.</small>
+</div>
+<div class="phone"><div class="display">
+<div class="appbrand">DREAM<span>HOME</span><small>S Y S T E M S</small></div>
+<div class="apptitle"><small>Springfield &nbsp; / &nbsp; Demo</small><h3 id="appTitle">Missed call</h3></div>
+<div aria-live="polite" id="rows"></div>
+<button id="advance">Assign to Jordan</button><button id="restart">Start over</button>
+</div></div>
+</section>
+</main>
+<footer><div><a class="brand" href="#main"><span aria-hidden="true">✳</span> Groundwork</a><p>Fractional Technology Services by Paul Andre Couchoud</p></div>
+<div><a href="presentation.html">Original presentation ↗</a> &nbsp; <a href="/engagement/">Engagement review ↗</a> &nbsp; <a href="http://127.0.0.1:3783/work" target="_blank" rel="noopener noreferrer">Local work ↗</a>
+<p>Illustrated locations, reconstructed interactions and synthetic narration.</p>
+<p>Earth textures © <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Relit and projected for this film.</p></div></footer>
+<dialog id="cinema" aria-label="DreamHome film">
+<div class="bar"><span>DreamHome &nbsp; / &nbsp; The work behind the call</span><button id="close" aria-label="Close film">Close &nbsp; ✕</button></div>
+<video id="movie" controls playsinline preload="none" poster="film/poster.jpg"><track label="English" kind="captions" srclang="en" src="film/captions.vtt"></video>
+<p role="status" id="status"></p>
+<div class="bar"><span>Groundwork &nbsp; / &nbsp; Paul Andre Couchoud</span><a href="#demo" id="try">Try the mobile demo ↓</a></div>
+</dialog>
+</body></html>
 
-      <!-- MP4 SLOTS: see assets/video/SLOTS.md. Two hero films for now. Replace a film by saving over the same file name. -->
-      <section class="hero" id="gw-home" aria-label="Home">
-        <div class="hero__media" data-slot="slot-01-hero" data-slot-src="assets/video/slot-01-hero.mp4">
-          <video class="hero__reel" muted loop playsinline preload="none" poster="assets/video/slot-01-hero-poster.svg" aria-hidden="true" tabindex="-1">
-          </video>
-          <span class="slot-chip slot-chip--hero" aria-hidden="true">slot-01-hero</span>
-        </div>
-        <div class="hero__overlay" aria-hidden="true"></div>
-        <div class="hero__inner wrap">
-          <div class="hero__copy">
-            <p class="eyebrow eyebrow--pill">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
-            <h2 class="hero__title">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</h2>
-            <p class="hero__sub">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
-            <div class="hero__actions">
-              <a class="btn btn--solid btn--lg" href="#gw-dashboard">Dashboard <span aria-hidden="true">&#8595;</span></a>
-              <a class="btn btn--text" href="#gw-films">Films <span aria-hidden="true">&#8594;</span></a>
-            </div>
-          </div>
-          <article class="film-card" id="gw-films" data-slot="slot-02-hero" data-slot-src="assets/video/slot-02-hero.mp4">
-            <div class="film-card__frame">
-              <video class="film-card__video" playsinline preload="none" poster="assets/video/slot-02-hero-poster.svg" aria-label="Hero film">
-              </video>
-              <button class="film-card__play" type="button" aria-label="Play hero film"><span class="play-mark" aria-hidden="true"></span></button>
-              <span class="slot-chip" aria-hidden="true">slot-02-hero</span>
-            </div>
-            <p class="film-card__caption">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</p>
-          </article>
-        </div>
-        <button class="hero__motion" id="gw-hero-motion" type="button" aria-pressed="false" hidden><span class="hero__motion-icon" aria-hidden="true"></span><span class="hero__motion-label">Pause background reel</span></button>
-      </section>
-
-      <section class="dashboard" id="gw-dashboard" aria-labelledby="gw-dash-title">
-        <div class="wrap">
-          <div class="dash-head">
-            <div>
-              <p class="eyebrow">Dashboard</p>
-              <h2 class="dash-head__title" id="gw-dash-title">[PLACEHOLDER, PAUL APPROVAL REQUIRED]</h2>
-            </div>
-            <p class="dash-head__count"><strong>14</strong> categories</p>
-          </div>
-          <div class="dash">
-            <div class="dash-tabs" role="tablist" aria-label="Dashboard categories" aria-orientation="vertical">
-              <button class="dash-tab" id="gw-tab-01" type="button" role="tab" aria-selected="true" aria-controls="gw-panel-01"><span class="dash-tab__num" aria-hidden="true">01</span><span class="dash-tab__label">website changes</span></button>
-              <button class="dash-tab" id="gw-tab-02" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-02" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">02</span><span class="dash-tab__label">portability</span></button>
-              <button class="dash-tab" id="gw-tab-03" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-03" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">03</span><span class="dash-tab__label">repeatability</span></button>
-              <button class="dash-tab" id="gw-tab-04" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-04" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">04</span><span class="dash-tab__label">consistency</span></button>
-              <button class="dash-tab" id="gw-tab-05" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-05" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">05</span><span class="dash-tab__label">security</span></button>
-              <button class="dash-tab" id="gw-tab-06" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-06" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">06</span><span class="dash-tab__label">not messing with numbers</span></button>
-              <button class="dash-tab" id="gw-tab-07" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-07" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">07</span><span class="dash-tab__label">Google Ads and LSA work</span></button>
-              <button class="dash-tab" id="gw-tab-08" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-08" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">08</span><span class="dash-tab__label">CallRail</span></button>
-              <button class="dash-tab" id="gw-tab-09" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-09" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">09</span><span class="dash-tab__label">repeatable process</span></button>
-              <button class="dash-tab" id="gw-tab-10" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-10" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">10</span><span class="dash-tab__label">tracking requirements at the same time so the work pays twice</span></button>
-              <button class="dash-tab" id="gw-tab-11" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-11" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">11</span><span class="dash-tab__label">random smart things with their website</span></button>
-              <button class="dash-tab" id="gw-tab-12" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-12" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">12</span><span class="dash-tab__label">Google Business Profile work</span></button>
-              <button class="dash-tab" id="gw-tab-13" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-13" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">13</span><span class="dash-tab__label">AI work</span></button>
-              <button class="dash-tab" id="gw-tab-14" type="button" role="tab" aria-selected="false" aria-controls="gw-panel-14" tabindex="-1"><span class="dash-tab__num" aria-hidden="true">14</span><span class="dash-tab__label">AI machine readability work</span></button>
-            </div>
-            <div class="dash-panels">
-            <section class="dash-panel" id="gw-panel-01" role="tabpanel" aria-labelledby="gw-tab-01" tabindex="0">
-              <p class="dash-panel__kicker"><span>01</span> of 14</p>
-              <h3 class="dash-panel__title">website changes</h3>
-              <p class="dash-panel__scope">SEO, page changes, font color changes, spacing changes, content rewrites, usability, visibility, removing paths meaning closure paths so visitors can only make a call, get an estimate, or take one action, they cannot forever dive through links</p>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-02" role="tabpanel" aria-labelledby="gw-tab-02" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>02</span> of 14</p>
-              <h3 class="dash-panel__title">portability</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-03" role="tabpanel" aria-labelledby="gw-tab-03" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>03</span> of 14</p>
-              <h3 class="dash-panel__title">repeatability</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-04" role="tabpanel" aria-labelledby="gw-tab-04" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>04</span> of 14</p>
-              <h3 class="dash-panel__title">consistency</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-05" role="tabpanel" aria-labelledby="gw-tab-05" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>05</span> of 14</p>
-              <h3 class="dash-panel__title">security</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-06" role="tabpanel" aria-labelledby="gw-tab-06" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>06</span> of 14</p>
-              <h3 class="dash-panel__title">not messing with numbers</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-07" role="tabpanel" aria-labelledby="gw-tab-07" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>07</span> of 14</p>
-              <h3 class="dash-panel__title">Google Ads and LSA work</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-08" role="tabpanel" aria-labelledby="gw-tab-08" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>08</span> of 14</p>
-              <h3 class="dash-panel__title">CallRail</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-09" role="tabpanel" aria-labelledby="gw-tab-09" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>09</span> of 14</p>
-              <h3 class="dash-panel__title">repeatable process</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-10" role="tabpanel" aria-labelledby="gw-tab-10" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>10</span> of 14</p>
-              <h3 class="dash-panel__title">tracking requirements at the same time so the work pays twice</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-11" role="tabpanel" aria-labelledby="gw-tab-11" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>11</span> of 14</p>
-              <h3 class="dash-panel__title">random smart things with their website</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-12" role="tabpanel" aria-labelledby="gw-tab-12" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>12</span> of 14</p>
-              <h3 class="dash-panel__title">Google Business Profile work</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-13" role="tabpanel" aria-labelledby="gw-tab-13" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>13</span> of 14</p>
-              <h3 class="dash-panel__title">AI work</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            <section class="dash-panel" id="gw-panel-14" role="tabpanel" aria-labelledby="gw-tab-14" tabindex="0" hidden>
-              <p class="dash-panel__kicker"><span>14</span> of 14</p>
-              <h3 class="dash-panel__title">AI machine readability work</h3>
-              <dl class="dash-panel__rows">
-                <div><dt>What was done</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-                <div><dt>Why it matters</dt><dd>[PLACEHOLDER, PAUL APPROVAL REQUIRED]</dd></div>
-              </dl>
-            </section>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-</body>
-</html>
