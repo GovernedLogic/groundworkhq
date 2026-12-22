@@ -1,8 +1,4 @@
 .private-review-link {
-  position: absolute;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(20px, env(safe-area-inset-right));
-  z-index: 2;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
